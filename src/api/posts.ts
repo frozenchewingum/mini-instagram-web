@@ -11,11 +11,11 @@ export const getPostById = async (id: string) => {
   return await api.get<IPost>(`/posts/${id}`)
 }
 
-export const createPost = async ({ image, caption, author }: ICreatePost) => {
+export const createPost = async (payload: ICreatePost) => {
   const form = new FormData()
-  form.append('image', image)
-  form.append('caption', caption)
-  form.append('author', author)
+  Object.entries(payload).forEach(([key, value]) => {
+    form.append(key, value as string | Blob)
+  })
 
   return await api.post<IPost>('/posts', form)
 }

@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import type { IPost, IPaginatedPosts, IGetPosts } from '@/types/post'
+import type { IPost, IPaginatedPosts, IGetPosts, ICreatePost } from '@/types/post'
 import { getPosts, getPostById, createPost } from '@/api/posts'
 export const usePostStore = defineStore('post', () => {
   // getPosts
@@ -56,6 +57,23 @@ export const usePostStore = defineStore('post', () => {
     }
   }
 
+  // createPost
+  const createNewPostLoading = ref<boolean>(false)
+  const createNewPostError = ref<string | null>(null)
+
+  const createNewPost = async (data: ICreatePost) => {
+    if (createNewPostLoading.value) return
+    createNewPostLoading.value = true
+    createNewPostError.value = null
+    try {
+      const res = await createPost(data)
+    } catch (error: any) {
+      createNewPostError.value = error.message || 'Failed to create post'
+    } finally {
+      createNewPostLoading.value = false
+    }
+  }
+
   //post modal
   const isPostModalOpen = ref<boolean>(false)
 
@@ -70,10 +88,15 @@ export const usePostStore = defineStore('post', () => {
 
   return {
     posts,
+    hasMore,
+    listLoading,
     loadInitialPosts,
     loadPosts,
     currentPost,
     loadPost,
+    createNewPostLoading,
+    createNewPostError,
+    createNewPost,
     isPostModalOpen,
     setIsPostModalOpen,
     clearCurrentPost,

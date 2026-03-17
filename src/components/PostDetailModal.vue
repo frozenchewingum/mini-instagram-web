@@ -29,7 +29,7 @@
                                                 <img :src="post?.imageUrl" />
                                                 <p class="text-sm text-gray-500">{{ post?.author }}</p>
                                                 <template v-if="comments && comments.length > 0">
-                                                    <div v-for="comment in comments">
+                                                    <div v-for="comment in comments" :key="comment.id">
                                                         <span> {{ comment.author }}</span>
                                                         <span> {{ comment.text }}</span>
                                                     </div>
@@ -75,6 +75,9 @@ const toggleModal = (state: boolean) => {
     setIsPostModalOpen(state)
 
     if (!state) {
+        setTimeout(() => {
+
+        },500)
         clearCurrentPost();
         clearComments();
     }

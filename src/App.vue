@@ -1,13 +1,12 @@
 <template>
-  <div class="min-h-screen bg-gray-100 flex justify-center">
-    <div class="w-full max-w-md bg-white">
+  <div class="min-h-screen bg-linear-to-b from-gray-100 to-gray-200 flex justify-center">
+    <div class="w-full max-w-md">
 
       <!-- Global Header -->
-      <header class="flex items-center justify-between px-4 py-3 border-b sticky top-0 bg-white z-10">
-        <h1 class="text-xl font-semibold" @click="goHome">Mini Instagram</h1>
+      <header class="items-center justify-between px-4 py-3 sticky top-0 bg-white z-10" :class="isHomePage? 'flex': 'hidden'">
+        <h1 class="text-xl font-semibold">Mini Instagram</h1>
         <div class="flex gap-4">
-          <span>❤️</span>
-          <span>💬</span>
+          <PlusIcon class="size-6 text-gray-600 cursor-pointer" aria-hidden="true" @click="navigateAddPost" />
         </div>
       </header>
 
@@ -19,46 +18,19 @@
 </template>
 
 <script setup lang="ts">
-import { useRouter } from "vue-router"
+import { computed } from "vue";
+import { useRouter, useRoute } from "vue-router"
+import { PlusIcon } from "@heroicons/vue/24/outline";
 
 const router = useRouter()
+const route = useRoute()
 
-function goHome() {
-  router.push("/")
+const isHomePage = computed(() => route.path === '/')
+
+const navigateAddPost = () => {
+  router.push('/create');
 }
+
 </script>
 
-<style scoped>
-.app {
-  max-width: 768px;
-  margin: 0 auto;
-  font-family: system-ui, -apple-system, sans-serif;
-}
-
-.app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 0;
-  border-bottom: 1px solid #eee;
-}
-
-.logo {
-  cursor: pointer;
-  font-size: 20px;
-}
-
-.nav a {
-  margin-left: 16px;
-  text-decoration: none;
-  color: #333;
-}
-
-.nav a.router-link-active {
-  font-weight: bold;
-}
-
-.app-main {
-  padding: 16px 0;
-}
-</style>
+<style scoped></style>

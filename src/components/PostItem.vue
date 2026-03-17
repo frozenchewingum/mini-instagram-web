@@ -1,47 +1,109 @@
 <template>
-    <!-- Card -->
-    <div class="flex flex-col bg-card border border-card-line shadow-2xs rounded-xl" @click="onClickPostItem">
-        <div class="py-3 px-4 border-b border-card-header rounded-t-xl">
-            <p class="mt-1 text-sm text-muted-foreground-1">
-                <img class="w-10 h-10 rounded-full" src="/images/profile-picture-1.jpg" alt="Rounded avatar">
-                <span class="w-40 h-10">{{ post.author }}</span>
-                <span class="w-30 h-10">{{ post.createdAt }}</span>
-            </p>
+    <!-- Skeleton -->
+    <div v-if="isLoading" class="animate-pulse flex flex-col bg-card border border-card-line rounded-xl p-4 gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gray-300"></div>
+            <div class="flex flex-col gap-2">
+                <div class="w-32 h-3 bg-gray-300 rounded"></div>
+                <div class="w-20 h-3 bg-gray-200 rounded"></div>
+            </div>
         </div>
-        <div class="py-3 px-4 bg-surface border-b border-card-divider text-sm text-foreground">
-            <img :src="post.imageUrl" />
-        </div>
-        <div class="p-4">
-            <!-- Icons -->
-            <h3 class="font-semibold text-foreground">
-                Card title
-            </h3>
-            <p class="mt-2 text-muted-foreground-1">
-                <span>{{ post.author }}</span>
-            </p>
-            <a class="mt-3 inline-flex items-center gap-x-1 text-sm font-semibold rounded-lg border border-transparent text-primary decoration-2 hover:text-primary-hover hover:underline focus:underline focus:outline-hidden focus:text-primary-focus disabled:opacity-50 disabled:pointer-events-none"
-                href="#">
-                Card link
-                <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="m9 18 6-6-6-6" />
-                </svg>
-            </a>
+        <div class="w-full h-48 bg-gray-300 rounded-lg"></div>
+        <div class="flex flex-col gap-2">
+            <div class="w-3/4 h-3 bg-gray-300 rounded"></div>
+            <div class="w-1/2 h-3 bg-gray-200 rounded"></div>
         </div>
     </div>
-    <!-- End Card -->
+
+    <!-- Card -->
+    <div v-else class="flex flex-col bg-linear-to-br from-white via-gray-50 to-gray-100 
+         border border-gray-200 shadow-sm hover:shadow-lg 
+         transition-all duration-300 rounded-xl overflow-hidden" @click="onClickPostItem">
+        <!-- Header -->
+        <div class="flex items-center gap-3 p-4 bg-white/70 backdrop-blur">
+            <img class="w-10 h-10 rounded-full object-cover" src="/images/profile-picture-1.jpg" alt="avatar" />
+            <div class="flex flex-col">
+                <span class="font-semibold text-sm text-gray-800">{{ post?.author }}</span>
+                <span class="text-xs text-gray-400">{{ formattedDate }}</span>
+            </div>
+        </div>
+
+        <!-- Image -->
+        <div v-if="post?.imageUrl" class="bg-gray-100">
+            <img :src="post?.imageUrl" class="w-full max-h-[400px] object-cover" alt="post image" />
+        </div>
+
+        <!-- Content -->
+        <div class="p-4 flex flex-col gap-2 bg-white">
+            <p v-if="post?.caption" class="text-sm text-gray-700">
+                {{ post?.caption }}
+            </p>
+
+            <!-- Actions -->
+            <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center gap-4 text-gray-500">
+                    <button @click.stop="onLike" class="hover:text-gray-500 transition flex items-center gap-1 cursor-pointer">
+                        <HeartIcon class="size-6 text-gray-600" aria-hidden="true" />{{ post?.likes ?? 0 }}
+                    </button>
+                    <button @click.stop="onComment" class="hover:text-blue-500 transition flex items-center gap-1 cursor-pointer">
+                        <ChatBubbleOvalLeftIcon class="size-6 text-gray-600" aria-hidden="true" />
+                    </button>
+                </div>
+
+                <button @click.stop="onShare" class="text-sm text-gray-400 hover:text-gray-600 font-medium cursor-pointer">
+                    <PaperAirplaneIcon class="size-6 text-gray-600" aria-hidden="true" />
+                </button>
+            </div>
+        </div>
+    </div>
 </template>
 
 <script setup lang="ts">
-import type { IPost } from '@/types/post';
-const props = defineProps<{
-    post: IPost, commentCallback: {
-        type: Function
-    }
-}>();
+import { computed } from 'vue'
+import type { IPost } from '@/types/post'
+import { HeartIcon, ChatBubbleOvalLeftIcon, PaperAirplaneIcon } from '@heroicons/vue/24/outline'
+
+interface Props {
+    post: IPost | null
+    isLoading?: boolean
+}
+
+const props = defineProps<Props>()
+
+const emit = defineEmits<{
+    (e: 'click', post: IPost): void
+    (e: 'like', post: IPost): void
+    (e: 'comment', post: IPost): void
+    (e: 'share', post: IPost): void
+}>()
+
+const formattedDate = computed(() => {
+    if (!props.post?.createdAt) return ''
+    const date = new Date(props.post.createdAt)
+    return date.toLocaleString()
+})
 
 const onClickPostItem = () => {
+    if (props.post)
+
+        emit('click', props.post)
+}
+
+const onLike = () => {
+    if (props.post)
+
+        emit('like', props.post)
+}
+
+const onComment = () => {
+    if (props.post)
+
+        emit('comment', props.post)
+}
+
+const onShare = () => {
+    if (props.post)
+        emit('share', props.post)
 }
 </script>
 

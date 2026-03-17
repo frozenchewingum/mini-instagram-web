@@ -7,9 +7,9 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/HomeView.vue'),
   },
   {
-    path: '/post/:id',
-    name: 'PostDetail',
-    component: () => import('@/views/PostDetailView.vue'),
+    path: '/create/',
+    name: 'CreatePost',
+    component: () => import('@/views/CreatePostView.vue'),
     props: true,
   },
   {

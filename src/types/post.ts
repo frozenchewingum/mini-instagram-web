@@ -21,5 +21,5 @@ export interface IGetPosts {
 export interface ICreatePost {
   author: string
   caption: string
-  image: string
+  image: File | Blob | null
 }
