@@ -1,10 +1,9 @@
 <template>
     <template v-if="posts && posts.length > 0">
-        <div v-for="post in posts" @click="viewPost(post.id)">
-            <div>{{ post.id }}</div>
-            <img :src="post.imageUrl" />
-            <div>{{ post.author }}</div>
-        </div>
+
+        <template v-for="post in posts">
+            <PostItem :post="post" />
+        </template>
     </template>
     <PostDetailModal />
 </template>
