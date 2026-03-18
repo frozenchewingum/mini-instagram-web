@@ -1,48 +1,85 @@
-# mini-instagram-web
+# Mini Instagram Web
 
-This template should help get you started developing with Vue 3 in Vite.
+A mini Instagram-like frontend built with Vue 3, TypeScript, Pinia, Tailwind CSS, and Vite.  
+This project demonstrates core frontend skills including component-based architecture, state management, API integration, infinite scrolling, modals, and form handling.
 
-## Recommended IDE Setup
+---
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## 🛠 Tech Stack
 
-## Recommended Browser Setup
+- **Frontend:** Vue 3 + Composition API + TypeScript  
+- **State Management:** Pinia  
+- **Routing:** Vue Router 5  
+- **Styling:** Tailwind CSS  
+- **Build Tool:** Vite  
+- **API:** Mini Instagram API (with API key protection)  
+- **UI Components:** Headless UI, Heroicons  
+- **Toast Notifications:** vue3-toastify  
+- **Utilities:** @vueuse/core (infinite scroll, reactive utilities)  
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+---
 
-## Type Support for `.vue` Imports in TS
+## 🚀 Features
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- **Home Feed**
+  - Infinite scroll with cursor-based pagination
+  - Display posts with image, author, caption and timestamp
+  - Skeleton loading and loading indicators
+  - Likes, comments, and share icons (UI only)
 
-## Customize configuration
+- **Post Detail Modal**
+  - Instagram-style modal layout
+  - Left: Post image
+  - Right: Author, caption, comments  
+  - Scrollable comments
+  - Skeleton loading while image or comments are loading
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **Create Post**
+  - Image upload with preview and validation (File type: jpg, png, webp and File size: max 1MB)
+  - Author name and caption inputs with live validation
+  - Max caption length enforced (2200 characters)
+  - Share button with loading spinner
+  - Form validation messages
 
-## Project Setup
+- **API Integration**
+  - Axios client with interceptor for consistent error handling
+  - Uses API key stored in environment variables (`VITE_API_KEY`)
+  - Error handling with toast notifications
 
-```sh
+- **Utilities**
+  - Date formatting like Instagram (`1 day ago`, `Feb 5`, `Feb 5, 2025`)
+
+---
+
+## ⚙️ Setup & Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repo-url>
+cd mini-instagram
+```
+
+2. Clone the repository:
+
+```bash
 npm install
+# or
+yarn install
 ```
 
-### Compile and Hot-Reload for Development
+3. Create .env in the root directory:
 
-```sh
+```bash
+VITE_API_BASE_URL=https://mini-instagram-api.mistcloud.workers.dev
+VITE_API_KEY=YOUR_API_KEY_HERE
+```
+
+4. Start the dev server:
+
+```bash
 npm run dev
+# or
+yarn dev
 ```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+5. Open http://localhost:5173 in your browser.
