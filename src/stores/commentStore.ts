@@ -1,7 +1,9 @@
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import type { IComment } from '@/types/comment'
 import { getComments } from '@/api/comments'
+import { toast } from 'vue3-toastify'
+import { ApiError } from '@/types/api'
 
 export const useCommentStore = defineStore('comment', () => {
   const comments = ref<IComment[]>([])
@@ -19,6 +21,7 @@ export const useCommentStore = defineStore('comment', () => {
       const res = await getComments(id)
       comments.value = res.data.items
     } catch (error: any) {
+      toastErrorMessage(error)
     } finally {
       commentLoading.value = false
     }
@@ -28,8 +31,17 @@ export const useCommentStore = defineStore('comment', () => {
     comments.value = []
   }
 
+  const toastErrorMessage = (error: ApiError) => {
+    if (error) {
+      toast.error(`${error.message} \n${error.details}`)
+    } else {
+      console.error(error)
+    }
+  }
+
   return {
     comments,
+    commentLoading,
     loadComments,
     clearComments,
   }

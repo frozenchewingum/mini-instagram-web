@@ -1,24 +1,31 @@
-import axios, { AxiosError } from 'axios'
+import axios from 'axios'
 import type { IErrorResponse } from '@/types/api'
 import { ApiError } from '@/types/api'
 
 export const api = axios.create({
-  baseURL: 'https://mini-instagram-api.mistcloud.workers.dev/api',
+  baseURL: '/api',
   headers: {
     Accept: 'application/json',
-    'x-api-key': 'ivapikey123',
+    'x-api-key': import.meta.env.VITE_API_KEY,
   },
 })
 
 api.interceptors.response.use(
   (res) => res,
-  (error: AxiosError<IErrorResponse>) => {
-    return Promise.reject(
-      new ApiError({
-        message: error.response?.data.message || 'Something went wrong',
-        code: error.response?.data.code || 'NO_CODE',
-        details: error.response?.data.details || '',
-      }),
-    )
+  (error) => {
+    let message = 'Something went wrong'
+    let code = 'ERROR'
+    let details = ''
+    console.log(error.response)
+    if (error.response?.data) {
+      const data = error.response.data.error as IErrorResponse
+      message = data.message || message
+      code = data.code || code
+      details = data.details || details
+    } else if (error.message) {
+      message = error.message
+    }
+
+    return Promise.reject(new ApiError({ message, code, details }))
   },
 )

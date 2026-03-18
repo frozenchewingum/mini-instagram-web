@@ -6,11 +6,10 @@ export interface IErrorResponse {
 
 export class ApiError extends Error {
   code: string
-  details: string | null
-
-  constructor(errorResponse: IErrorResponse) {
-    super(errorResponse.message)
-    this.code = errorResponse.code
-    this.details = errorResponse.details
+  details: string
+  constructor({ message, code, details }: { message: string; code?: string; details?: string }) {
+    super(message)
+    this.code = code || 'ERROR'
+    this.details = details || ''
   }
 }

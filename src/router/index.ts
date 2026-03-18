@@ -14,8 +14,8 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: '/:pathMatch(.*)*',
-    name: 'NotFound',
-    component: () => import('@/views/HomeView.vue'),
+    name: 'redirect',
+    redirect: '/',
   },
 ]
 

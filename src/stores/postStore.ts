@@ -1,8 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import type { IPost, IPaginatedPosts, IGetPosts, ICreatePost } from '@/types/post'
+import type { IPost, ICreatePost } from '@/types/post'
 import { getPosts, getPostById, createPost } from '@/api/posts'
+import { toast } from 'vue3-toastify'
+import { ApiError } from '@/types/api'
+
 export const usePostStore = defineStore('post', () => {
   // getPosts
   const posts = ref<IPost[]>([])
@@ -32,6 +35,8 @@ export const usePostStore = defineStore('post', () => {
       nextCursor.value = res.data.nextCursor
       hasMore.value = res.data.hasMore
     } catch (error: any) {
+      toastErrorMessage(error)
+      //listError.value = error.message || 'Failed to load posts';
     } finally {
       listLoading.value = false
     }
@@ -51,7 +56,8 @@ export const usePostStore = defineStore('post', () => {
       const res = await getPostById(id)
       currentPost.value = res.data
     } catch (error: any) {
-      postError.value = error.message || 'Failed to load post'
+      toastErrorMessage(error)
+      //postError.value = error.message || 'Failed to load post'
     } finally {
       postLoading.value = false
     }
@@ -67,8 +73,13 @@ export const usePostStore = defineStore('post', () => {
     createNewPostError.value = null
     try {
       const res = await createPost(data)
+      if (res.data) {
+        toast.success(`Post created !`)
+      }
+      return res
     } catch (error: any) {
-      createNewPostError.value = error.message || 'Failed to create post'
+      toastErrorMessage(error)
+      //createNewPostError.value = error.message || 'Failed to create post'
     } finally {
       createNewPostLoading.value = false
     }
@@ -86,6 +97,14 @@ export const usePostStore = defineStore('post', () => {
     currentPost.value = null
   }
 
+  const toastErrorMessage = (error: ApiError) => {
+    if (error) {
+      toast.error(`${error.message} \n${error.details}`)
+    } else {
+      console.error(error)
+    }
+  }
+
   return {
     posts,
     hasMore,
@@ -93,6 +112,7 @@ export const usePostStore = defineStore('post', () => {
     loadInitialPosts,
     loadPosts,
     currentPost,
+    postLoading,
     loadPost,
     createNewPostLoading,
     createNewPostError,

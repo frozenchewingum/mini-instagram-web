@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useInfiniteScroll } from '@vueuse/core'
 import PostItem from './PostItem.vue'
 import type { IPost } from '@/types/post'
@@ -32,8 +32,6 @@ const hasMore = computed(() => postStore.hasMore)
 const listLoading = computed(() => postStore.listLoading)
 const { loadPosts, loadPost, setIsPostModalOpen } = postStore
 const { loadComments } = useCommentStore()
-
-const containerRef = ref<HTMLElement | null>(null)
 
 // Infinite scroll
 useInfiniteScroll(
